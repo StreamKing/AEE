@@ -49,26 +49,22 @@ const isAfterDate = (): boolean => {
                 }
             </div>
         </div>
-        <div class="documents">
-            <p>Dokumente:</p>
-            {
-                termin.data.docs && termin.data.docs.length > 0 ? (
-                    <>
-                        <ol>
-                            {termin.data.docs.map((doc) => (
-                                <li>
-                                    <a href={`/${doc}`} download>
-                                        {doc.split("/").at(-1)}
-                                    </a>
-                                </li>
-                            ))}
-                        </ol>
-                    </>
-                ) : (
-                    <p>Keine Dokumente verfügbar.</p>
-                )
-            }
-        </div>
+        {
+            termin.data.docs && termin.data.docs.length > 0 && (
+                <div class="documents">
+                    <p>Dokumente:</p>
+                    <ol>
+                        {termin.data.docs.map((doc) => (
+                            <li>
+                                <a href={`/${doc}`} download>
+                                    {doc.split("/").at(-1)}
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            )
+        }
         {
             termin.data.location && (
                 <p class="location">
