@@ -1,5 +1,6 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro/content/config";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const termine = defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/termine" }),
